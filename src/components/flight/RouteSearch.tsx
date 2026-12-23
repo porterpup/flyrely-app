@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import type { ReactNode } from 'react';
 import { Search, Calendar, Plane, Clock } from 'lucide-react';
 import { Button, Input, Alert } from '~/components/ui';
 import { AirportAutocomplete } from './AirportAutocomplete';
@@ -11,21 +12,32 @@ import { validateAirports } from '~/lib/airportRef';
 /** From / To / date (+ optional time window) -> every flight that day, each with a delay chance. */
 export function RouteSearch({
   initialOrigin = '',
+  initialDest = '',
   initialDate = '',
   preferredAirline,
   afterArrivalLocal,
+  autoSearch = false,
+  onSearched,
+  resultsFooter,
   onPick,
 }: {
   initialOrigin?: string;
+  initialDest?: string;
   initialDate?: string;
   preferredAirline?: string | null;
   /** Connecting flight: the previous leg's arrival (local wall-clock). Results leaving before it, or over 24 hours after, are hidden. */
   afterArrivalLocal?: string;
+  /** Search once on load with the initial values (a shared link). */
+  autoSearch?: boolean;
+  /** A search returned flights for this route and day. */
+  onSearched?: (origin: string, dest: string, date: string) => void;
+  /** Shown under the results, and gone with them when the form changes. */
+  resultsFooter?: ReactNode;
   /** A flight was picked; `date` is the searched day (YYYY-MM-DD). Resolves to an error message, or null. */
   onPick: (flight: SearchFlight, date: string) => Promise<string | null | void> | void;
 }) {
   const [origin, setOrigin] = useState(initialOrigin);
-  const [dest, setDest] = useState('');
+  const [dest, setDest] = useState(initialDest);
   const [date, setDate] = useState(initialDate);
   const [earliest, setEarliest] = useState('');
   const [latest, setLatest] = useState('');
@@ -65,11 +77,21 @@ export function RouteSearch({
     setBusy(true);
     try {
       setResult(await searchFlights(origin, dest, date, { after: earliest, before: latest }));
+      onSearched?.(origin, dest, date);
     } catch (e) {
       setMiss(e instanceof LookupError ? e.message : "We couldn't search flights right now.");
     }
     setBusy(false);
   };
+
+  const autoSearched = useRef(false);
+  useEffect(() => {
+    if (!autoSearch || autoSearched.current) return;
+    autoSearched.current = true;
+    void handleSearch();
+    // Only on load: later searches come from the button.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const handlePick = async (f: SearchFlight) => {
     setError('');
@@ -137,6 +159,7 @@ export function RouteSearch({
             date={date}
             onPick={handlePick}
           />
+          {resultsFooter}
         </div>
       )}
     </div>

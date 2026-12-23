@@ -56,6 +56,12 @@ describe('decideGate', () => {
       to: '/auth/login?redirect=%2Ftrips',
     })
   })
+  it('lets signed-out visitors compare flights, and nothing else', () => {
+    expect(decideGate({ ...base, pathname: '/explore' })).toEqual({ kind: 'allow' })
+    for (const p of ['/', '/flights/add', '/trips', '/account', '/explore/other', '/explorer']) {
+      expect(decideGate({ ...base, pathname: p }).kind).toBe('redirect')
+    }
+  })
   it('allows signed-in users', () => {
     expect(decideGate({ ...base, pathname: '/trips', signedIn: true })).toEqual({ kind: 'allow' })
   })

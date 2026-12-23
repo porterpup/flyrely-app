@@ -42,4 +42,20 @@ describe('RouteSearch', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Track UA648' }));
     await waitFor(() => expect(onPick).toHaveBeenCalledWith(expect.objectContaining({ flight: 'UA648' }), '2099-01-01'));
   });
+
+  it('searches once on load for a shared link, and reports the search', async () => {
+    searchFlights.mockResolvedValue({ flights: [flight], schedule_as_of: '2026-08' });
+    const onSearched = vi.fn();
+    const props = { initialOrigin: 'EWR', initialDest: 'SFO', initialDate: '2099-01-01', autoSearch: true, onSearched, onPick: () => {} };
+    const { rerender } = render(<RouteSearch {...props} />);
+    await waitFor(() => expect(onSearched).toHaveBeenCalledWith('EWR', 'SFO', '2099-01-01'));
+    rerender(<RouteSearch {...props} />);
+    expect(searchFlights).toHaveBeenCalledTimes(1);
+  });
+
+  it('explains an out-of-date shared link instead of searching', () => {
+    render(<RouteSearch initialOrigin="EWR" initialDest="SFO" initialDate="2020-01-01" autoSearch onPick={() => {}} />);
+    expect(screen.getByText('Cannot search flights in the past')).toBeTruthy();
+    expect(searchFlights).not.toHaveBeenCalled();
+  });
 });

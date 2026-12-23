@@ -14,6 +14,11 @@ export function isAuthPath(pathname: string): boolean {
   return pathname === '/auth' || pathname.startsWith('/auth/')
 }
 
+/** Screens a signed-out visitor may use: comparing flights on a route, nothing personal. */
+export function isPublicPath(pathname: string): boolean {
+  return pathname === '/explore' || pathname === '/explore/'
+}
+
 export type GateInput = {
   pathname: string
   /** Raw search string including the leading "?" (or empty). */
@@ -44,6 +49,6 @@ export function decideGate({ pathname, search, loading, signedIn }: GateInput): 
     return { kind: 'allow' }
   }
   if (loading) return { kind: 'loading' }
-  if (signedIn) return { kind: 'allow' }
+  if (signedIn || isPublicPath(pathname)) return { kind: 'allow' }
   return { kind: 'redirect', to: loginUrl(pathname, search) }
 }
