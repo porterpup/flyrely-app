@@ -14,6 +14,11 @@ export function isAuthPath(pathname: string): boolean {
   return pathname === '/auth' || pathname.startsWith('/auth/')
 }
 
+/** Readable without an account, so invitees can see it before signing up. */
+export function isPublicPath(pathname: string): boolean {
+  return pathname === '/privacy' || pathname === '/privacy/'
+}
+
 export type GateInput = {
   pathname: string
   /** Raw search string including the leading "?" (or empty). */
@@ -43,6 +48,7 @@ export function decideGate({ pathname, search, loading, signedIn }: GateInput): 
     // Auth pages render immediately; reset-password must work with a recovery session.
     return { kind: 'allow' }
   }
+  if (isPublicPath(pathname)) return { kind: 'allow' }
   if (loading) return { kind: 'loading' }
   if (signedIn) return { kind: 'allow' }
   return { kind: 'redirect', to: loginUrl(pathname, search) }

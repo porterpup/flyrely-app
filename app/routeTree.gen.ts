@@ -11,6 +11,7 @@
 // Import Routes
 
 import { Route as rootRoute } from './routes/__root'
+import { Route as PrivacyImport } from './routes/privacy'
 import { Route as DesignSystemImport } from './routes/design-system'
 import { Route as IndexImport } from './routes/index'
 import { Route as TripsIndexImport } from './routes/trips/index'
@@ -29,6 +30,12 @@ import { Route as FlightsFlightIdIndexImport } from './routes/flights/$flightId/
 import { Route as FlightsFlightIdEditImport } from './routes/flights/$flightId/edit'
 
 // Create/Update Routes
+
+const PrivacyRoute = PrivacyImport.update({
+  id: '/privacy',
+  path: '/privacy',
+  getParentRoute: () => rootRoute,
+} as any)
 
 const DesignSystemRoute = DesignSystemImport.update({
   id: '/design-system',
@@ -144,6 +151,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DesignSystemImport
       parentRoute: typeof rootRoute
     }
+    '/privacy': {
+      id: '/privacy'
+      path: '/privacy'
+      fullPath: '/privacy'
+      preLoaderRoute: typeof PrivacyImport
+      parentRoute: typeof rootRoute
+    }
     '/account/feedback': {
       id: '/account/feedback'
       path: '/account/feedback'
@@ -250,6 +264,7 @@ declare module '@tanstack/react-router' {
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/design-system': typeof DesignSystemRoute
+  '/privacy': typeof PrivacyRoute
   '/account/feedback': typeof AccountFeedbackRoute
   '/account/usage': typeof AccountUsageRoute
   '/auth/forgot-password': typeof AuthForgotPasswordRoute
@@ -269,6 +284,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/design-system': typeof DesignSystemRoute
+  '/privacy': typeof PrivacyRoute
   '/account/feedback': typeof AccountFeedbackRoute
   '/account/usage': typeof AccountUsageRoute
   '/auth/forgot-password': typeof AuthForgotPasswordRoute
@@ -289,6 +305,7 @@ export interface FileRoutesById {
   __root__: typeof rootRoute
   '/': typeof IndexRoute
   '/design-system': typeof DesignSystemRoute
+  '/privacy': typeof PrivacyRoute
   '/account/feedback': typeof AccountFeedbackRoute
   '/account/usage': typeof AccountUsageRoute
   '/auth/forgot-password': typeof AuthForgotPasswordRoute
@@ -310,6 +327,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/design-system'
+    | '/privacy'
     | '/account/feedback'
     | '/account/usage'
     | '/auth/forgot-password'
@@ -328,6 +346,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/design-system'
+    | '/privacy'
     | '/account/feedback'
     | '/account/usage'
     | '/auth/forgot-password'
@@ -346,6 +365,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/design-system'
+    | '/privacy'
     | '/account/feedback'
     | '/account/usage'
     | '/auth/forgot-password'
@@ -366,6 +386,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   DesignSystemRoute: typeof DesignSystemRoute
+  PrivacyRoute: typeof PrivacyRoute
   AccountFeedbackRoute: typeof AccountFeedbackRoute
   AccountUsageRoute: typeof AccountUsageRoute
   AuthForgotPasswordRoute: typeof AuthForgotPasswordRoute
@@ -385,6 +406,7 @@ export interface RootRouteChildren {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   DesignSystemRoute: DesignSystemRoute,
+  PrivacyRoute: PrivacyRoute,
   AccountFeedbackRoute: AccountFeedbackRoute,
   AccountUsageRoute: AccountUsageRoute,
   AuthForgotPasswordRoute: AuthForgotPasswordRoute,
@@ -413,6 +435,7 @@ export const routeTree = rootRoute
       "children": [
         "/",
         "/design-system",
+        "/privacy",
         "/account/feedback",
         "/account/usage",
         "/auth/forgot-password",
@@ -434,6 +457,9 @@ export const routeTree = rootRoute
     },
     "/design-system": {
       "filePath": "design-system.tsx"
+    },
+    "/privacy": {
+      "filePath": "privacy.tsx"
     },
     "/account/feedback": {
       "filePath": "account/feedback.tsx"
