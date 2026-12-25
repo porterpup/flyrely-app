@@ -56,6 +56,12 @@ describe('decideGate', () => {
       to: '/auth/login?redirect=%2Ftrips',
     })
   })
+  it('lets anyone read the privacy page, even while loading', () => {
+    for (const loading of [true, false]) {
+      expect(decideGate({ ...base, pathname: '/privacy', loading })).toEqual({ kind: 'allow' })
+    }
+    expect(decideGate({ ...base, pathname: '/privacy-x' }).kind).toBe('redirect')
+  })
   it('allows signed-in users', () => {
     expect(decideGate({ ...base, pathname: '/trips', signedIn: true })).toEqual({ kind: 'allow' })
   })
@@ -79,6 +85,7 @@ describe('friendlyAuthError', () => {
   it('maps known Supabase errors', () => {
     expect(friendlyAuthError('Invalid login credentials')).toMatch(/wrong email or password/i)
     expect(friendlyAuthError('Email not confirmed')).toMatch(/confirm your email/i)
+    expect(friendlyAuthError('FlyRely beta is invite only')).toMatch(/isn't on the invite list/i)
     expect(friendlyAuthError('email rate limit exceeded')).toMatch(/too many emails/i)
     expect(friendlyAuthError("Sign-in isn't configured")).toMatch(/isn't set up/i)
   })

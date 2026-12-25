@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { createFileRoute, Link, useNavigate } from '@tanstack/react-router';
-import { MessageSquare } from 'lucide-react';
+import { MessageSquare, Shield } from 'lucide-react';
 import { AppShell } from '~/components/layout';
 import { Alert, Button, Card, Input, ListGroup, ListRow, Modal, PageTitle, Select } from '~/components/ui';
 import { useAuth } from '~/context/AuthContext';
@@ -146,6 +146,7 @@ function AccountScreen() {
 
             <ListGroup title="Support">
               <ListRow icon={<MessageSquare />} title="Send feedback" chevron onClick={openFeedback} />
+              <ListRow icon={<Shield />} title="Privacy" chevron onClick={() => navigate({ to: '/privacy' })} />
             </ListGroup>
 
             <div className="flex justify-center pt-2">

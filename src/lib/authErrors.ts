@@ -13,6 +13,10 @@ export function friendlyAuthError(message: string): string {
   if (m.includes('rate limit') || m.includes('too many requests') || m.includes('over_email_send_rate_limit')) {
     return 'Too many emails sent recently. Please wait an hour and try again.'
   }
+  // From the sign-up hook in flyrely-api/migrations/006_beta_invites.sql.
+  if (m.includes('invite only')) {
+    return "This email isn't on the invite list. Use the address you were invited with."
+  }
   if (m.includes('already registered') || m.includes('already been registered')) {
     return 'That email already has an account. Try signing in.'
   }

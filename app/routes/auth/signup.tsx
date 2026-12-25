@@ -51,7 +51,7 @@ function SignupRoute() {
   }
 
   return (
-    <AuthLayout title="Create account" subtitle="Free while we are in private beta.">
+    <AuthLayout title="Create account" subtitle="Invite only for now. Use the email you were invited with.">
       {!configured && (
         <Alert status="info" lineOne={friendlyAuthError("Sign-in isn't configured")} />
       )}
@@ -101,6 +101,10 @@ function SignupRoute() {
             </p>
             </div>
             {error && <Alert status="error" lineOne={error} />}
+            <p className="text-body-md text-ink-caption">
+              See{' '}
+              <Link to="/privacy" className="font-medium text-surface-accent">what we store and why</Link>.
+            </p>
             <Button fullWidth type="submit" loading={busy} disabled={!configured}>
               {busy ? 'Creating account...' : 'Create account'}
             </Button>

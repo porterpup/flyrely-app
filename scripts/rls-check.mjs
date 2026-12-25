@@ -7,6 +7,7 @@
 // Reads VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY from the environment, or from .env.local. Read-only: it never
 // writes env files and never prints their values. It signs up two throwaway users (email confirmation must be off),
 // so delete them afterwards in Supabase > Authentication > Users (rlscheck+...@example.com).
+// If the invite-only hook is on (006_beta_invites.sql), switch it off for this check: the throwaway users aren't invited.
 import { readFileSync } from 'node:fs';
 import { createClient } from '@supabase/supabase-js';
 
