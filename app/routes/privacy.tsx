@@ -21,6 +21,7 @@ const SECTIONS: { title: string; body: string[] }[] = [
     body: [
       'To show your flights on your devices.',
       'To check how accurate we are. We log each prediction with its flight details and an ID for the flight, but not your name or email.',
+      'To count how many people sign up, track flights and come back. We look at totals.',
       'To fix problems you report.',
     ],
   },
